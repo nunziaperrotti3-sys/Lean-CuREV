@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 
 st.set_page_config(page_title="Lean-CuREV Dashboard", page_icon="⚡", layout="wide")
@@ -75,3 +76,15 @@ try:
 
 except FileNotFoundError:
     st.error("File `risultati_confronto_lean_curev_v2.xlsx` non trovato nella directory corrente.")
+
+st.markdown("---") st.subheader("📐 Presentazione di Progetto") codice_iframe = """
+<iframe
+    src="https://docs.google.com/presentation/d/e/2PACX-1vTWk7uKlxE_ilLi47badl6I366K27TemsTZE2qPXHHn1X1UcgKZYbcSbKRsgQhIN9QPe0AEormF9vpR/pubembed?start=false&loop=false&delayms=3000"
+    frameborder="0"
+    width="960"
+    height="569"
+    allowfullscreen="true">
+</iframe>
+"""
+
+components.html(codice_iframe, height=480) 
