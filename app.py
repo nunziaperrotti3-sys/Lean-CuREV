@@ -77,7 +77,8 @@ try:
 except FileNotFoundError:
     st.error("File `risultati_confronto_lean_curev_v2.xlsx` non trovato nella directory corrente.")
 
-st.markdown("---") st.subheader("📐 Presentazione di Progetto") codice_iframe = """
+st.markdown("---") 
+st.subheader("📐 Presentazione di Progetto") codice_iframe = """
 <iframe
     src="https://docs.google.com/presentation/d/e/2PACX-1vTWk7uKlxE_ilLi47badl6I366K27TemsTZE2qPXHHn1X1UcgKZYbcSbKRsgQhIN9QPe0AEormF9vpR/pubembed?start=false&loop=false&delayms=3000"
     frameborder="0"
