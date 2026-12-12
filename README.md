@@ -3,7 +3,7 @@
 ## 🚀 Risorse utili e 🔗link diretti
 \* 🥇 \*\*[Apri il Notebook su Google Colab](https://colab.research.google.com/drive/1PkZdNIaxO8j3ZkPh6X8NoFaaI1uKeO94#scrollTo=EQd_rHQvfXW3)\*\* — Vedi codice.
 \* 📄 \*\*[Scarica la Documentazione (PDF)](https://drive.google.com/file/d/1dAwn5XYCDP4gtbKb85IW_80LinvNTrxl/view?usp=sharing)\*\* — Report metodo e architettura. 
-\*  🌐 \*\*[Vai alla pagina Google Sites Iniziale](https://sites.google.com/unifg.it/lean-curev/home-page)\*\* — Esplora tutto.
+\* 🌐 \*\*[Vai alla pagina Google Sites Iniziale](https://sites.google.com/unifg.it/lean-curev/home-page)\*\* — Esplora tutto.
 \* 📊 \*\*[Apri la Dashboard Interattiva Streamlit](https://lean-curev-decrq8sm35zpesvcjayyvd.streamlit.app/)\*\* — Plancia comando ispezione su 500 commenti.
 
 Progetto realizzato per il corso di Intelligenza Artificiale, ispirato allo studio *"Towards Better Code Reviews: Using LLM-as-a-Judge for Dataset Curation"* (`CuREV` / `CuREV+`).
