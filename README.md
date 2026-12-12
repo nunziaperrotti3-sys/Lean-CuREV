@@ -1,6 +1,10 @@
 # Lean-CuREV: Un approccio pratico e sostenibile alla pulizia dei dataset di Code Review
 
-🚀 **[Apri il Notebook su Google Colab](https://colab.research.google.com/drive/1PkZdNIaxO8j3ZkPh6X8NoFaaI1uKeO94#scrollTo=EQd_rHQvfXW3)**
+## 🚀 Risorse utili e 🔗link diretti
+\* 🥇 \*\*[Apri il Notebook su Google Colab](https://colab.research.google.com/drive/1PkZdNIaxO8j3ZkPh6X8NoFaaI1uKeO94#scrollTo=EQd_rHQvfXW3)\*\* — Vedi codice.
+\* 📄 \*\*[Scarica la Documentazione (PDF)](https://drive.google.com/file/d/1dAwn5XYCDP4gtbKb85IW_80LinvNTrxl/view?usp=sharing)\*\* — Report medodo e architettura. 
+\* 🌐 \*\*[Vai alla pagina Google Sites Iniziale](https://sites.google.com/unifg.it/lean-curev/home-page)\*\* — Esplora tutto.
+\* 📊 \*\*[Apri la Dashboard Interattiva Streamlit](https://lean-curev-decrq8sm35zpesvcjayyvd.streamlit.app/)\*\* — Plancia comando per l'ispezione di 500 commenti.
 
 Progetto realizzato per il corso di Intelligenza Artificiale, ispirato allo studio *"Towards Better Code Reviews: Using LLM-as-a-Judge for Dataset Curation"* (`CuREV` / `CuREV+`).
 
@@ -46,5 +50,12 @@ Test eseguito su un campione estratto dal dataset `OussamaBS/CuREV-plus` su sing
 
 ## 📁 Struttura della Repository
 * `Untitled4.ipynb` — Notebook Python completo con l'implementazione delle 3 fasi e i test su GPU.
-* `risultati_confronto_lean_curev_v2.xlsx` — Tabella con i confronti diretti tra commenti originali, motivazione del filtro (`esito_filtro`), dataset `CuREV+` e riscritture contestuali generate dal modello.
+* `risultati_confronto_lean_curev_v2.xlsx` — Tabella di confronti diretti tra commenti originari, motivazione filtro (`esito_filtro`), dataset `CuREV+` e             riscritture contestuali generate dal modello.
+  
+* ```
+  
+## 🖥️ Sviluppi Futuri
+* 🧑‍💻 **Studio Human-in-the-Loop:** Valutazione della percezione degli sviluppatori per misurare l'effettiva naturalezza e utilità dei commenti riscritti rispetto agli originari.
+* 📊 **Validazione Metrologica con BERTScore F1:** Estensione della misurazione semantica tramite embeddings per quantificare con rigore la preservazione dell'intento tecnico.
 
+```
