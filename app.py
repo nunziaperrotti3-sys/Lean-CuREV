@@ -90,4 +90,4 @@ codice_iframe = """
 </iframe>
 """
 
-components.html(codice_iframe, height=620) 
+components.html(codice_iframe, height=480) 
