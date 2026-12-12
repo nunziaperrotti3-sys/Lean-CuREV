@@ -12,7 +12,7 @@ st.markdown(
 
 st.divider()
 
-# 1. KPI Principali (Dati dell'esperimento su 500 commenti)
+# 1. KPI Principali (Panoramica Globale su 500 commenti)
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Campione Analizzato", "500 commenti", "Dataset CuREV+")
 col2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s", "Analisi istantanea")
@@ -21,7 +21,7 @@ col4.metric("Riformulati (Qwen-3B)", "28.8% (144)", "1.98 s / commento")
 
 st.divider()
 
-# 2. Grafici di distribuzione
+# 2. Grafici di distribuzione globale
 c_left, c_right = st.columns(2)
 
 with c_left:
@@ -47,19 +47,19 @@ st.subheader("🔍 Confronto Qualitativo: Originale vs CuREV+ vs Lean-CuREV")
 
 try:
     df = pd.read_excel("risultati_confronto_lean_curev_v2.xlsx")
-    
+
     # Filtro per pilastro
     opzioni = ["Tutti"] + sorted(df["esito_filtro"].dropna().unique().tolist())
     scelta = st.selectbox("Filtra per criterio di intervento:", opzioni)
-    
+
     df_filtrato = df if scelta == "Tutti" else df[df["esito_filtro"] == scelta]
-    
-    # Selettore del singolo esempio
+
+    # Selettore del singolo esempio (Aggiorna i 3 box sottostanti)
     indice = st.slider("Seleziona l'esempio da ispezionare:", 0, len(df_filtrato) - 1, 0)
     riga = df_filtrato.iloc[indice]
-    
+
     st.info(f"**Motivo selezione (Fase 2):** {riga['esito_filtro']}  |  **Score Tossicità:** {riga['score_tossicita']:.4f}")
-    
+
     col_a, col_b, col_c = st.columns(3)
     with col_a:
         st.markdown("#### 🔴 Originale")
@@ -79,15 +79,17 @@ except FileNotFoundError:
 
 st.markdown("---")
 
+# 4. Presentazione Slide 
 st.subheader("📐 Presentazione di Progetto")
 codice_iframe = """
 <iframe
     src="https://docs.google.com/presentation/d/e/2PACX-1vTWk7uKlxE_ilLi47badl6I366K27TemsTZE2qPXHHn1X1UcgKZYbcSbKRsgQhIN9QPe0AEormF9vpR/pubembed?start=false&loop=false&delayms=3000"
     frameborder="0"
-    width="960"
-    height="569"
+    width="100%"
+    height="440"
     allowfullscreen="true">
 </iframe>
 """
 
-components.html(codice_iframe, height=480) 
+components.html(codice_iframe, height=480)
+
