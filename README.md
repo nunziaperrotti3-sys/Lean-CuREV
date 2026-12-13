@@ -5,6 +5,7 @@
 \* 📄 \*\*[Scarica la Documentazione (PDF)](https://drive.google.com/file/d/1dAwn5XYCDP4gtbKb85IW_80LinvNTrxl/view?usp=sharing)\*\* — Report metodo e architettura. 
 \* 🌐 \*\*[Vai alla pagina Google Sites Iniziale](https://sites.google.com/unifg.it/lean-curev/home-page)\*\* — Esplora tutto.
 \* 📊 \*\*[Apri la Dashboard Interattiva Streamlit](https://lean-curev-decrq8sm35zpesvcjayyvd.streamlit.app/)\*\* — Plancia comando ispezione su 500 commenti.
+\* ⚡ \*\*[Apri solo presentazione](https://docs.google.com/presentation/d/1sdUXz0qp1UT0NqukBULeUlcXD2L3yuJAwHcwp0wyZNw/edit?usp=sharing)\*\* — Sintesi Progetto
 
 Progetto realizzato per il corso di Intelligenza Artificiale, ispirato allo studio *"Towards Better Code Reviews: Using LLM-as-a-Judge for Dataset Curation"* (`CuREV` / `CuREV+`).
 
