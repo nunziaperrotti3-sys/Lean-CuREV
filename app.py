@@ -13,75 +13,111 @@ st.markdown(
 st.divider()
 
 # ==========================================
-# 1. QUADRO INFORMATIVO FISSO (Benchmark 500 Commenti)
+# 1. QUADRO GLOBALE A PRIMA OCCHIATA (Benchmark Macro 500 Commenti)
 # ==========================================
-st.subheader("📌 Quadro Sintetico dell'Esperimento (Benchmark Globale)")
+st.subheader("📌 Benchmark Globale dell'Esperimento (500 Commenti)")
+st.caption("Dati generali dell'esperimento di riferimento esposti a prima vista.")
 
-# KPI Macro Fissi (dati della Relazione e delle Slide)
+# KPI Macro Fissi (vista immediata a prima occhiata)
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-kpi1.metric("Campione Analizzato", "500 commenti", "Dataset CuREV+")
+kpi1.metric("Campione Globale", "500 commenti", "Dataset CuREV+")
 kpi2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s", "Screening istantaneo")
 kpi3.metric("Preservati Originali", "71.2% (356)", "Stile umano intatto")
 kpi4.metric("Riformulati (Qwen-3B)", "28.8% (144)", "1.98 s / commento")
 
-# Grafici Macro Fissi dell'Esperimento
-with st.expander("📊 Mostra Grafici Distribuzione Globale (500 commenti)", expanded=True):
-    c_left, c_right = st.columns(2)
-    with c_left:
-        st.markdown("**Distribuzione Filtro a Imbuto**")
-        df_imbuto = pd.DataFrame({
-            "Esito": ["Preservati Originali (71.2%)", "Selezionati per Riscrittura (28.8%)"],
-            "Commenti": [356, 144]
-        }).set_index("Esito")
-        st.bar_chart(df_imbuto)
-    with c_right:
-        st.markdown("**Ripartizione per Pilastro Qualitativo**")
-        df_pilastri = pd.DataFrame({
-            "Pilastro": ["Concisione (Prolissità)", "Chiarezza (Domande vaghe)", "Educatezza (Tossicità)"],
-            "Commenti": [86, 58, 0]
-        }).set_index("Pilastro")
-        st.bar_chart(df_pilastri)
+# Grafici Macro Globale
+c1, c2 = st.columns(2)
+with c1:
+    st.markdown("**Distribuzione Filtro a Imbuto**")
+    df_imbuto = pd.DataFrame({
+        "Esito": ["Preservati Originali (71.2%)", "Selezionati per Riscrittura (28.8%)"],
+        "Commenti": [356, 144]
+    }).set_index("Esito")
+    st.bar_chart(df_imbuto)
+
+with c2:
+    st.markdown("**Ripartizione per Pilastro Qualitativo**")
+    df_pilastri = pd.DataFrame({
+        "Pilastro": ["Concisione (Prolissità)", "Chiarezza (Domande vaghe)", "Educatezza (Tossicità)"],
+        "Commenti": [86, 58, 0]
+    }).set_index("Pilastro")
+    st.bar_chart(df_pilastri)
 
 st.divider()
 
 # ==========================================
-# 2. ISPETTORE INTERATTIVO DINAMICO (Esempi dal File Excel)
+# 2. ANALISI DINAMICA DEL SOTTOINSIEME (es. 50 Record)
 # ==========================================
-st.subheader("🔍 Ispettore Interattivo & Confronto Qualitativo")
-st.caption("Filtra ed esamina nel dettaglio gli esempi reali dal file Excel (`risultati_confronto_lean_curev_v2.xlsx`).")
+st.subheader("🎛️ Analisi Dinamica del Sottoinsieme")
+st.caption("Sposta il cursore per includere da 1 a N record (es. 50 commenti): grafici e percentuali sottostanti si aggiorneranno in tempo reale!")
 
 try:
     df = pd.read_excel("risultati_confronto_lean_curev_v2.xlsx")
 
+    # Controlli di selezione sottoinsieme
     col_sel1, col_sel2 = st.columns(2)
     with col_sel1:
         opzioni = ["Tutti"] + sorted(df["esito_filtro"].dropna().unique().tolist())
-        scelta = st.selectbox("Filtra per criterio di intervento:", opzioni)
+        scelta = st.selectbox("Filtra per criterio:", opzioni)
 
     df_filtrato = df if scelta == "Tutti" else df[df["esito_filtro"] == scelta]
+    total_records = len(df_filtrato)
 
     with col_sel2:
-        n_elem = len(df_filtrato)
-        indice = st.slider("Seleziona l'esempio da ispezionare:", 0, max(0, n_elem - 1), 0)
+        # Cursore dinamico per selezionare da 1 a N record (default: 50 o max disponibile)
+        max_rec = max(1, total_records)
+        val_default = min(50, max_rec)
+        n_dinamico = st.slider("Numero di record da analizzare dinamicamente:", 1, max_rec, val_default)
 
-    if n_elem > 0:
-        riga = df_filtrato.iloc[indice]
+    # Dataset estratto per il sottoinsieme selezionato
+    df_sub = df_filtrato.head(n_dinamico)
 
-        st.info(f"**Motivo selezione (Fase 2):** {riga['esito_filtro']}  |  **Score Tossicità:** {riga['score_tossicita']:.4f}  |  **Esempio {indice + 1} di {n_elem}**")
+    # --- METRICHE DINAMICHE DEL SOTTOINSIEME ---
+    st.markdown(f"#### 📊 Metriche e Grafici Reattivi ({len(df_sub)} Record Selezionati)")
 
-        col_a, col_b, col_c = st.columns(3)
-        with col_a:
+    m1, m2, m3, m4 = st.columns(4)
+    n_prol = (df_sub["esito_filtro"] == "Prolissità").sum()
+    n_vag = (df_sub["esito_filtro"].str.contains("chiaro|vaga", case=False, na=False)).sum()
+    pct_p = (n_prol / len(df_sub) * 100) if len(df_sub) > 0 else 0
+    pct_v = (n_vag / len(df_sub) * 100) if len(df_sub) > 0 else 0
+
+    m1.metric("Record in Analisi", f"{len(df_sub)} / {len(df)}", f"Filtro: {scelta}")
+    m2.metric("Prolissità nel Sottoinsieme", f"{n_prol} ({pct_p:.1f}%)")
+    m3.metric("Chiarezza nel Sottoinsieme", f"{n_vag} ({pct_v:.1f}%)")
+    m4.metric("Tossicità Media", f"{df_sub['score_tossicita'].mean():.4f}")
+
+    # --- GRAFICI DINAMICI DEL SOTTOINSIEME ---
+    g1, g2 = st.columns(2)
+    with g1:
+        st.markdown("**Distribuzione Esiti nel Sottoinsieme**")
+        st.bar_chart(df_sub["esito_filtro"].value_counts())
+    with g2:
+        st.markdown("**Andamento Tossicità nei Record Selezionati**")
+        st.line_chart(df_sub[["score_tossicita"]].reset_index(drop=True))
+
+    st.markdown("---")
+
+    # --- ISPETTORE SINGOLO RECORD DENTRO IL SOTTOINSIEME ---
+    st.markdown("#### 🔍 Ispezione del Singolo Commento")
+    idx_singolo = st.slider("Seleziona l'indice dell'esempio da visualizzare:", 0, max(0, len(df_sub) - 1), 0)
+
+    if len(df_sub) > 0:
+        riga = df_sub.iloc[idx_singolo]
+        st.info(f"**Motivo selezione:** {riga['esito_filtro']} | **Score Tossicità:** {riga['score_tossicita']:.4f} | **Record {idx_singolo + 1} di {len(df_sub)}**")
+
+        ca, cb, cc = st.columns(3)
+        with ca:
             st.markdown("#### 🔴 Originale")
             st.warning(riga["comment"])
-        with col_b:
-            st.markdown("#### 🔵 Riferimento CuREV+ (70B)")
+        with cb:
+            st.markdown("#### 🔵 CuREV+ (70B)")
             st.info(riga["reformulated_comment"])
-        with col_c:
+        with cc:
             st.markdown("#### 🟢 Lean-CuREV (Qwen-3B)")
             st.success(riga["lean_curev_comment"])
 
-    with st.expander("📋 Tabella Comparativa Completa dei Dati Excel"):
-        st.dataframe(df_filtrato, use_container_width=True)
+    with st.expander("📋 Tabella Dati del Sottoinsieme Selezionato"):
+        st.dataframe(df_sub, use_container_width=True)
 
 except FileNotFoundError:
     st.error("File `risultati_confronto_lean_curev_v2.xlsx` non trovato nella directory corrente.")
