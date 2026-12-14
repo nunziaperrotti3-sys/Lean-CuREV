@@ -36,6 +36,9 @@ Per ottimizzare i tempi di calcolo e l'impiego di risorse, la pipeline adotta un
 ---
 
 ## 📊 Risultati Sperimentali (Campione di 500 commenti da `CuREV+`)
+
+[📥 Scarica la Tabella Excel dei Risultati (v2)](./Data_Visional./risultati\_confronto\_lean\_curev\_v2.xlsx)
+
 Test eseguito su un campione estratto dal dataset `OussamaBS/CuREV-plus` su singola GPU **NVIDIA T4**:
 
 | Metrica / Fase | Risultato Ottenuto | Dettaglio / Impatto Pratico |
