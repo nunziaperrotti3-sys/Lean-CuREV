@@ -12,9 +12,9 @@ st.markdown(
 
 st.divider()
 
-# ==========================================
-# 1. QUADRO GLOBALE A PRIMA OCCHIATA (Benchmark Macro 500 Commenti)
-# ==========================================
+# =============================================================
+# 1. OCCHIATA AL QUADRO GLOBALE (Benchmark Macro 500 Commenti)
+# =============================================================
 st.subheader("📌 Benchmark Globale dell'Esperimento (500 Commenti)")
 st.caption("Dati generali dell'esperimento di riferimento esposti a prima vista.")
 
@@ -45,9 +45,9 @@ with c2:
 
 st.divider()
 
-# ==========================================
-# 2. ANALISI DINAMICA DEL SOTTOINSIEME (es. 50 Record)
-# ==========================================
+# ===================================================
+# 2. ANALISI DINAMICA AD UN SOTTOINSIEME (50 Record)
+# ===================================================
 st.subheader("🎛️ Analisi Dinamica del Sottoinsieme")
 st.caption("Sposta il cursore per includere da 1 a N record (es. 50 commenti): grafici e percentuali sottostanti si aggiorneranno in tempo reale!")
 
@@ -97,7 +97,7 @@ try:
 
     st.markdown("---")
 
-    # --- ISPETTORE SINGOLO RECORD DENTRO IL SOTTOINSIEME ---
+    # --- ISPETTORE SINGOLO RECORD NEL SOTTOINSIEME ---
     st.markdown("#### 🔍 Ispezione del Singolo Commento")
     idx_singolo = st.slider("Seleziona l'indice dell'esempio da visualizzare:", 0, max(0, len(df_sub) - 1), 0)
 
@@ -124,9 +124,9 @@ except FileNotFoundError:
 
 st.divider()
 
-# ==========================================
-# 3. PRESENTAZIONE SLIDE INCORPORATA
-# ==========================================
+# ==================================
+# 3. PRESENTAZIONE SLIDE DI PLANCIA
+# ==================================
 st.subheader("📐 Presentazione di Progetto")
 codice_iframe = """
 <iframe
