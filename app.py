@@ -4,13 +4,13 @@ import pandas as pd                           # Importa la libreria standard per
 
 st.set_page_config(page_title="Lean-CuREV Dashboard", page_icon="⚡", layout="wide") # Configurazione pagina e titoli
 
-st.title("⚡ Lean-CuREV: Dashboard dei Risultati Sperimentali")                      # Crea intestazione principale
-st.markdown(                                                                         # Inserisce sottotitolo descrittivo formattato
+st.title("⚡ Lean-CuREV: Dashboard dei Risultati Sperimentali")  # Crea intestazione principale
+st.markdown(   # Inserisce sottotitolo descrittivo formattato
     "Esplorazione interattiva del compromesso **efficienza / qualità** nella pulizia dei dataset di Code Review "
     "(campione di 500 commenti da `CuREV+` su GPU NVIDIA T4)."
 )
 
-st.divider()  
+st.divider()   # Linea orizzontale (separatore) 
 
 # =============================================================
 # 1. OCCHIATA AL QUADRO GLOBALE (Benchmark Macro 500 Commenti)
@@ -35,9 +35,9 @@ with c1:                # Ciò che rientra nella colonna di sinistra
     }).set_index("Esito")        # Dice a Pandas quale colonna usare per le etichette
     st.bar_chart(df_imbuto)      # Disegna automaticamente un istogramma a barre interattivo
 
-with c2:                # Ciò che rientra nella colonna di destra
+with c2:                         # Ciò che rientra nella colonna di destra
     st.markdown("**Ripartizione per Pilastro Qualitativo**")
-    df_pilastri = pd.DataFrame({  # Crea una piccola tabella dati temporanea per il grafico
+    df_pilastri = pd.DataFrame({ # Crea una piccola tabella dati temporanea per il grafico
         "Pilastro": ["Concisione (Prolissità)", "Chiarezza (Domande vaghe)", "Educatezza (Tossicità)"],
         "Commenti": [86, 58, 0]
     }).set_index("Pilastro")     # Dice a Pandas quale colonna usare per le etichette
@@ -51,16 +51,16 @@ st.divider()
 st.subheader("🎛️ Analisi Dinamica del Sottoinsieme")
 st.caption("Sposta il cursore per includere da 1 a N record (es. 50 commenti): grafici e percentuali sottostanti si aggiorneranno in tempo reale!")
 
-try:                                                              # Inizia un blocco 
+try:  # Inizia un blocco 
     df = pd.read_excel("risultati_confronto_lean_curev_v2.xlsx")  # Apre e legge il file Excel generato
 
     # Controlli di selezione sottoinsieme
     col_sel1, col_sel2 = st.columns(2)
     with col_sel1:
-        opzioni = ["Tutti"] + sorted(df["esito_filtro"].dropna().unique().tolist())
-        scelta = st.selectbox("Filtra per criterio:", opzioni)
+        opzioni = ["Tutti"] + sorted(df["esito_filtro"].dropna().unique().tolist())  # Estrae valori unici in tabella, rimuove quelli vuoti e li riordina alfabeticamente
+        scelta = st.selectbox("Filtra per criterio:", opzioni)  # Crea menu a tendina che consente all'utente di filtrare la tabella.
 
-    df_filtrato = df if scelta == "Tutti" else df[df["esito_filtro"] == scelta]
+    df_filtrato = df if scelta == "Tutti" else df[df["esito_filtro"] == scelta]  # Sezionamento mirato del dataset
     total_records = len(df_filtrato)
 
     with col_sel2:
