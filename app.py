@@ -21,7 +21,7 @@ st.caption("Dati generali dell'esperimento di riferimento esposti a prima vista.
 # KPI Macro Fissi (vista immediata a prima occhiata)
 kpi1, kpi2, kpi3, kpi4 = st.columns(4)
 kpi1.metric("Campione Globale", "500 commenti", "Dataset CuREV+")
-kpi2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s", "Screening istantaneo")
+kpi2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s - 21.98 s", "\~0.03 s / commento", "Screening istantaneo")
 kpi3.metric("Preservati Originali", "71.2% (356)", "Stile umano intatto")
 kpi4.metric("Riformulati (Qwen-3B)", "28.8% (144)", "1.98 s / commento")
 
