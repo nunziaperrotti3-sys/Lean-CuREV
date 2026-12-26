@@ -25,33 +25,34 @@ kpi2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s - 21.98 s", "~0.03 s / commento"
 kpi3.metric("Preservati Originali", "71.2% (356)", "Stile umano intatto")
 kpi4.metric("Riformulati (Qwen-3B)", "28.8% (144)", "1.98 s / commento")
 
-c1, c2 = st.columns(2)  # Grafici Macro Globale
-with c1:
+# Grafici Macro Globale
+c1, c2 = st.columns(2)  # Crea due colonne affiancate per i grafici
+with c1:                # Ciò che rientra nella colonna di sinistra
     st.markdown("**Distribuzione Filtro a Imbuto**")
-    df_imbuto = pd.DataFrame({
+    df_imbuto = pd.DataFrame({   # Crea una piccola tabella dati temporanea per il grafico
         "Esito": ["Preservati Originali (71.2%)", "Selezionati per Riscrittura (28.8%)"],
         "Commenti": [356, 144]
-    }).set_index("Esito")
-    st.bar_chart(df_imbuto)
+    }).set_index("Esito")        # Dice a Pandas quale colonna usare per le etichette
+    st.bar_chart(df_imbuto)      # Disegna automaticamente un istogramma a barre interattivo
 
-with c2:
+with c2:                # Ciò che rientra nella colonna di destra
     st.markdown("**Ripartizione per Pilastro Qualitativo**")
-    df_pilastri = pd.DataFrame({
+    df_pilastri = pd.DataFrame({  # Crea una piccola tabella dati temporanea per il grafico
         "Pilastro": ["Concisione (Prolissità)", "Chiarezza (Domande vaghe)", "Educatezza (Tossicità)"],
         "Commenti": [86, 58, 0]
-    }).set_index("Pilastro")
-    st.bar_chart(df_pilastri)
+    }).set_index("Pilastro")     # Dice a Pandas quale colonna usare per le etichette
+    st.bar_chart(df_pilastri)    # Disegna automaticamente un istogramma a barre interattivo
 
 st.divider()
 
-# ===================================================
-# 2. ANALISI DINAMICA AD UN SOTTOINSIEME (50 Record)
-# ===================================================
+# =======================================================
+# 2. ANALISI DINAMICA AD UN SOTTOINSIEME (es. 50 Record)
+# =======================================================
 st.subheader("🎛️ Analisi Dinamica del Sottoinsieme")
 st.caption("Sposta il cursore per includere da 1 a N record (es. 50 commenti): grafici e percentuali sottostanti si aggiorneranno in tempo reale!")
 
-try:
-    df = pd.read_excel("risultati_confronto_lean_curev_v2.xlsx")
+try:                                                              # Inizia un blocco 
+    df = pd.read_excel("risultati_confronto_lean_curev_v2.xlsx")  # Apre e legge il file Excel generato
 
     # Controlli di selezione sottoinsieme
     col_sel1, col_sel2 = st.columns(2)
@@ -124,7 +125,7 @@ except FileNotFoundError:
 st.divider()
 
 # ==================================
-# 3. PRESENTAZIONE SLIDE DI PLANCIA
+# 3. PRESENTAZIONE SLIDE VISIVE
 # ==================================
 st.subheader("📐 Presentazione del Progetto")
 codice_iframe = """
