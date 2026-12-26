@@ -1,16 +1,16 @@
-import streamlit as st
-import streamlit.components.v1 as components
-import pandas as pd
+import streamlit as st                        # Importa la libreria principale Streamlit
+import streamlit.components.v1 as components  # Importa il modulo speciale per incorporare elementi HTML esterni 
+import pandas as pd                           # Importa la libreria standard per caricare e manipolare tabelle
 
-st.set_page_config(page_title="Lean-CuREV Dashboard", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Lean-CuREV Dashboard", page_icon="⚡", layout="wide") # Configurazione pagina e titoli
 
-st.title("⚡ Lean-CuREV: Dashboard dei Risultati Sperimentali")
-st.markdown(
+st.title("⚡ Lean-CuREV: Dashboard dei Risultati Sperimentali")                      # Crea intestazione principale
+st.markdown(                                                                         # Inserisce sottotitolo descrittivo formattato
     "Esplorazione interattiva del compromesso **efficienza / qualità** nella pulizia dei dataset di Code Review "
     "(campione di 500 commenti da `CuREV+` su GPU NVIDIA T4)."
 )
 
-st.divider()
+st.divider()  
 
 # =============================================================
 # 1. OCCHIATA AL QUADRO GLOBALE (Benchmark Macro 500 Commenti)
@@ -18,15 +18,14 @@ st.divider()
 st.subheader("📌 Benchmark Globale dell'Esperimento (500 Commenti)")
 st.caption("Dati generali dell'esperimento di riferimento esposti a prima vista.")
 
-# KPI Macro Fissi (vista immediata a prima occhiata)
-kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-kpi1.metric("Campione Globale", "500 commenti", "Dataset CuREV+")
+# KPI Macro Fissi di panoramica visiva immediata 
+kpi1, kpi2, kpi3, kpi4 = st.columns(4)  # Divisione riga in più colonne uguali per larghezza 
+kpi1.metric("Campione Globale", "500 commenti", "Dataset CuREV+")  # Popola ogni colonna con una scheda numerica 
 kpi2.metric("Tempo Filtro (Fasi 1-2)", "12.45 s - 21.98 s", "~0.03 s / commento", help="Screening istantaneo")
 kpi3.metric("Preservati Originali", "71.2% (356)", "Stile umano intatto")
 kpi4.metric("Riformulati (Qwen-3B)", "28.8% (144)", "1.98 s / commento")
 
-# Grafici Macro Globale
-c1, c2 = st.columns(2)
+c1, c2 = st.columns(2)  # Grafici Macro Globale
 with c1:
     st.markdown("**Distribuzione Filtro a Imbuto**")
     df_imbuto = pd.DataFrame({
